@@ -1,0 +1,7 @@
+# MLQA (de-de). Contexts of the same article are concatenated into one document.
+dataset: mlqa
+lang: de
+split: test
+n_queries: 300
+max_articles: null
+projection_threshold: 1.0 # chunk relevant iff it contains the whole answer span

@@ -1,0 +1,3 @@
+# same boundaries as `token`; article title prepended before embedding only
+preset: token_title
+overlap: 25

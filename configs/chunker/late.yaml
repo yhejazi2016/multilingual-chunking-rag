@@ -1,0 +1,3 @@
+# same boundaries as `token`; embedded by mean-pooling contextual token states of the whole article
+preset: late
+overlap: 25

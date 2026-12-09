@@ -1,0 +1,3 @@
+# fixed windows of chunk_size tokens (embedding model's tokenizer)
+preset: token
+overlap: 25

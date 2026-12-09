@@ -1,0 +1,7 @@
+# planned after the pilot; note: E5 expects "query: " / "passage: " prefixes (not yet wired in)
+path: intfloat/multilingual-e5-large
+pooling: mean
+max_length: 512
+late_max_length: 512
+late_window_overlap: 128
+batch_size: 16

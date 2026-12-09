@@ -1,0 +1,17 @@
+# MIRACL (ar). Full articles are rebuilt from passages; see src/mlchunk/data/miracl.py
+dataset: miracl
+lang: ar
+split: dev
+n_queries: 300            # dev queries sampled (seeded)
+target_passages: 100000   # fixed sub-corpus size, identical across languages
+shards: null              # null = all corpus shards; a list like [0, 1] = quick but biased subset
+approx_corpus_passages: 2061414   # used only to pick the distractor sampling rate
+projection_threshold: 0.5 # chunk relevant if overlap >= 0.5 * min(len(chunk), len(passage))
+normalize:                # Arabic orthographic normalisation (applied to queries and chunks alike)
+  enabled: false          # off in the main run; switched on in the ablation
+  alef: true
+  alef_maqsura: true
+  teh_marbuta: false
+  diacritics: true
+  tatweel: true
+  digits: true

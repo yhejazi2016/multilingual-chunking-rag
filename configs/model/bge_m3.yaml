@@ -1,0 +1,6 @@
+path: BAAI/bge-m3
+pooling: cls              # BGE-M3 dense embeddings use the CLS state
+max_length: 512           # for independently embedded chunks
+late_max_length: 8192     # window for late chunking
+late_window_overlap: 512  # overlap between windows for articles longer than 8192 tokens
+batch_size: 16

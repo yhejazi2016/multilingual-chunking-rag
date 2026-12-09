@@ -1,0 +1,9 @@
+# MIRACL (en). Full articles are rebuilt from passages; see src/mlchunk/data/miracl.py
+dataset: miracl
+lang: en
+split: dev
+n_queries: 300            # dev queries sampled (seeded)
+target_passages: 100000   # fixed sub-corpus size, identical across languages
+shards: null              # null = all corpus shards; a list like [0, 1] = quick but biased subset
+approx_corpus_passages: 32893221   # used only to pick the distractor sampling rate
+projection_threshold: 0.5 # chunk relevant if overlap >= 0.5 * min(len(chunk), len(passage))

@@ -1,0 +1,3 @@
+# consecutive sentences packed up to chunk_size tokens
+preset: sentence
+segmenter: punct

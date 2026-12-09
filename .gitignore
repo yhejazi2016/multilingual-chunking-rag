@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+/data/
+/cache/
+results/*/embeddings/
+results/*/chunks/
+*.npy
+.ipynb_checkpoints/
