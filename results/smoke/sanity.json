@@ -1,0 +1,255 @@
+{
+ "miracl_ar": {
+  "data": {
+   "dataset": "miracl",
+   "lang": "ar",
+   "split": "dev",
+   "seed": 13,
+   "shards": null,
+   "n_queries": 10,
+   "n_articles": 76,
+   "n_passages": 1573,
+   "n_needed_articles": 76,
+   "distractor_rate": 0.002182967613492486,
+   "relevant_passages_missing_from_corpus": 0,
+   "config": {
+    "dataset": "miracl",
+    "lang": "ar",
+    "split": "dev",
+    "n_queries": 10,
+    "target_passages": 1500,
+    "shards": null,
+    "approx_corpus_passages": 2061414,
+    "projection_threshold": 0.5,
+    "normalize": {
+     "enabled": false,
+     "alef": true,
+     "alef_maqsura": true,
+     "teh_marbuta": false,
+     "diacritics": true,
+     "tatweel": true,
+     "digits": true
+    },
+    "name": "miracl_ar"
+   }
+  },
+  "chunkers": {
+   "token": {
+    "size": 256,
+    "gold_spans": 23,
+    "gold_spans_projected": 23,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 991,
+    "tokens_mean": 247.91523713420787,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 134.08980827447024
+   },
+   "token_title": {
+    "size": 256,
+    "gold_spans": 23,
+    "gold_spans_projected": 23,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 991,
+    "tokens_mean": 247.91523713420787,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 134.08980827447024
+   },
+   "sentence": {
+    "size": 256,
+    "gold_spans": 23,
+    "gold_spans_projected": 23,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 1034,
+    "tokens_mean": 215.29400386847195,
+    "tokens_p10": 164.3,
+    "tokens_p90": 253.0,
+    "words_mean": 116.13249516441006
+   },
+   "late": {
+    "size": 256,
+    "gold_spans": 23,
+    "gold_spans_projected": 23,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 991,
+    "tokens_mean": 247.91523713420787,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 134.08980827447024
+   }
+  }
+ },
+ "miracl_fi": {
+  "data": {
+   "dataset": "miracl",
+   "lang": "fi",
+   "split": "dev",
+   "seed": 13,
+   "shards": null,
+   "n_queries": 10,
+   "n_articles": 122,
+   "n_passages": 1510,
+   "n_needed_articles": 49,
+   "distractor_rate": 0.002389157683876212,
+   "relevant_passages_missing_from_corpus": 0,
+   "config": {
+    "dataset": "miracl",
+    "lang": "fi",
+    "split": "dev",
+    "n_queries": 10,
+    "target_passages": 1500,
+    "shards": null,
+    "approx_corpus_passages": 1883509,
+    "projection_threshold": 0.5,
+    "name": "miracl_fi"
+   }
+  },
+  "chunkers": {
+   "token": {
+    "size": 256,
+    "gold_spans": 19,
+    "gold_spans_projected": 19,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 771,
+    "tokens_mean": 235.8651102464332,
+    "tokens_p10": 154.0,
+    "tokens_p90": 257.0,
+    "words_mean": 109.47600518806745
+   },
+   "token_title": {
+    "size": 256,
+    "gold_spans": 19,
+    "gold_spans_projected": 19,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 771,
+    "tokens_mean": 235.8651102464332,
+    "tokens_p10": 154.0,
+    "tokens_p90": 257.0,
+    "words_mean": 109.47600518806745
+   },
+   "sentence": {
+    "size": 256,
+    "gold_spans": 19,
+    "gold_spans_projected": 19,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 750,
+    "tokens_mean": 220.69866666666667,
+    "tokens_p10": 153.70000000000002,
+    "tokens_p90": 253.0,
+    "words_mean": 102.11333333333333
+   },
+   "late": {
+    "size": 256,
+    "gold_spans": 19,
+    "gold_spans_projected": 19,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 771,
+    "tokens_mean": 235.8651102464332,
+    "tokens_p10": 154.0,
+    "tokens_p90": 257.0,
+    "words_mean": 109.47600518806745
+   }
+  }
+ },
+ "miracl_en": {
+  "data": {
+   "dataset": "miracl",
+   "lang": "en",
+   "split": "dev",
+   "seed": 13,
+   "shards": [
+    0
+   ],
+   "n_queries": 10,
+   "n_articles": 28,
+   "n_passages": 1524,
+   "n_needed_articles": 80,
+   "distractor_rate": 0.009029216080723745,
+   "relevant_passages_missing_from_corpus": 0,
+   "config": {
+    "dataset": "miracl",
+    "lang": "en",
+    "split": "dev",
+    "n_queries": 10,
+    "target_passages": 1500,
+    "shards": [
+     0
+    ],
+    "approx_corpus_passages": 32893221,
+    "projection_threshold": 0.5,
+    "name": "miracl_en"
+   }
+  },
+  "chunkers": {
+   "token": {
+    "size": 256,
+    "gold_spans": 12,
+    "gold_spans_projected": 12,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 838,
+    "tokens_mean": 252.38305489260142,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 171.15871121718376
+   },
+   "token_title": {
+    "size": 256,
+    "gold_spans": 12,
+    "gold_spans_projected": 12,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 838,
+    "tokens_mean": 252.38305489260142,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 171.15871121718376
+   },
+   "sentence": {
+    "size": 256,
+    "gold_spans": 12,
+    "gold_spans_projected": 12,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 821,
+    "tokens_mean": 232.83313032886724,
+    "tokens_p10": 212.0,
+    "tokens_p90": 253.0,
+    "words_mean": 157.64190012180268
+   },
+   "late": {
+    "size": 256,
+    "gold_spans": 12,
+    "gold_spans_projected": 12,
+    "projection_rate": 1.0,
+    "queries_with_relevant_chunk": 10,
+    "queries": 10,
+    "n_chunks": 838,
+    "tokens_mean": 252.38305489260142,
+    "tokens_p10": 256.0,
+    "tokens_p90": 257.0,
+    "words_mean": 171.15871121718376
+   }
+  }
+ }
+}

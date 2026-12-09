@@ -94,6 +94,14 @@ def run(exp: dict, log=print) -> Path:
         else:
             qemb = enc.encode(qtexts)
             np.save(qfile, qemb)
+        # Late-chunk vectors are means of token states, while BGE-M3 is trained with CLS pooling. The main late
+        # system uses the model's normal (CLS) query vectors; the "+meanq" ablation uses mean-pooled queries.
+        qfile_mean = ckey / "queries_mean.npy"
+        if qfile_mean.exists():
+            qemb_mean = np.load(qfile_mean)
+        else:
+            qemb_mean = enc.encode(qtexts, pooling="mean")
+            np.save(qfile_mean, qemb_mean)
         a_qrels = article_qrels(gold)
         sanity[dname] = {"data": meta, "chunkers": {}}
         log(f"== {dname}: {len(articles)} articles, {len(qids)} queries")
@@ -121,7 +129,15 @@ def run(exp: dict, log=print) -> Path:
             else:
                 t1 = time.time()
                 if chunker.late:
-                    demb = np.concatenate([enc.encode_late(nt, ns) for _, nt, ns in per_article if ns])
+                    saved = enc.late_max_length
+                    if chunker.late_max_length:
+                        enc.late_max_length = chunker.late_max_length
+                        enc.late_window_overlap = min(enc.late_window_overlap, chunker.late_max_length // 4)
+                    try:
+                        demb = np.concatenate([enc.encode_late(nt, ns) for _, nt, ns in per_article if ns])
+                    finally:
+                        enc.late_max_length = saved
+                        enc.late_window_overlap = mcfg.get("late_window_overlap", 512)
                 else:
                     titles = {a.article_id: normalize(a.title, norm) for a in articles}
                     texts = [f"{titles[c.article_id]}\n{c.text}" if chunker.prefix_title else c.text for c in chunks]
@@ -132,6 +148,8 @@ def run(exp: dict, log=print) -> Path:
             assert demb.shape[0] == len(chunks), (demb.shape, len(chunks))
 
             systems = [(f"dense:{ccfg['name']}", lambda: dense.search(demb, qemb, top_k))]
+            if chunker.late and exp.get("late_mean_query_ablation", True):
+                systems.append((f"dense:{ccfg['name']}+meanq", lambda: dense.search(demb, qemb_mean, top_k)))
             if ccfg["name"] in exp.get("bm25_on", []):
                 systems.append((f"bm25:{ccfg['name']}", lambda: bm25_mod.search([c.text for c in chunks], qtexts, top_k)))
             c2a = {c.chunk_id: c.article_id for c in chunks}

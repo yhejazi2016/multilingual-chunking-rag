@@ -1,0 +1,85 @@
+name: smoke
+seed: 13
+data:
+- miracl_ar
+- miracl_fi
+- miracl_en
+model: bge_m3
+chunkers:
+- token
+- token_title
+- sentence
+- late
+chunk_size: 256
+size_mode: raw
+bm25_on:
+- token
+metrics:
+- ndcg@10
+- recall@100
+top_k: 100
+output_dir: results/smoke
+overrides:
+  data:
+    n_queries: 10
+    target_passages: 1500
+  data.miracl_en:
+    shards: &id001
+    - 0
+data_cfgs:
+- dataset: miracl
+  lang: ar
+  split: dev
+  n_queries: 10
+  target_passages: 1500
+  shards: null
+  approx_corpus_passages: 2061414
+  projection_threshold: 0.5
+  normalize:
+    enabled: false
+    alef: true
+    alef_maqsura: true
+    teh_marbuta: false
+    diacritics: true
+    tatweel: true
+    digits: true
+  name: miracl_ar
+- dataset: miracl
+  lang: fi
+  split: dev
+  n_queries: 10
+  target_passages: 1500
+  shards: null
+  approx_corpus_passages: 1883509
+  projection_threshold: 0.5
+  name: miracl_fi
+- dataset: miracl
+  lang: en
+  split: dev
+  n_queries: 10
+  target_passages: 1500
+  shards: *id001
+  approx_corpus_passages: 32893221
+  projection_threshold: 0.5
+  name: miracl_en
+model_cfg:
+  path: BAAI/bge-m3
+  pooling: cls
+  max_length: 512
+  late_max_length: 8192
+  late_window_overlap: 512
+  batch_size: 16
+  name: bge_m3
+chunker_cfgs:
+- preset: token
+  overlap: 25
+  name: token
+- preset: token_title
+  overlap: 25
+  name: token_title
+- preset: sentence
+  segmenter: punct
+  name: sentence
+- preset: late
+  overlap: 25
+  name: late

@@ -62,6 +62,7 @@ class Chunker:
     segmenter: str = "punct"
     prefix_title: bool = False
     late: bool = False
+    late_max_length: int | None = None  # late chunking only: override the encoder's context window (tokens)
 
     def spans(self, text: str, tokenizer) -> list[tuple[int, int]]:
         tok = TokenOffsets(tokenizer, text)

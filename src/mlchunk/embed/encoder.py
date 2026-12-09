@@ -35,8 +35,10 @@ class DenseEncoder:
 
     # ------------------------------------------------------------------ standard
     @torch.inference_mode()
-    def encode(self, texts: list[str], max_length: int | None = None, show_progress: bool = False) -> np.ndarray:
+    def encode(self, texts: list[str], max_length: int | None = None, show_progress: bool = False,
+               pooling: str | None = None) -> np.ndarray:
         max_length = max_length or self.max_length
+        pooling = pooling or self.pooling
         order = np.argsort([-len(t) for t in texts])  # length-sorted batches = less padding
         out = np.zeros((len(texts), self.model.config.hidden_size), dtype=np.float32)
         it = range(0, len(texts), self.batch_size)
@@ -48,13 +50,13 @@ class DenseEncoder:
             enc = self.tokenizer([texts[i] for i in idx], padding=True, truncation=True,
                                  max_length=max_length, return_tensors="pt").to(self.device)
             h = self.model(**enc).last_hidden_state
-            if self.pooling == "cls":
+            if pooling == "cls":
                 v = h[:, 0]
-            elif self.pooling == "mean":
+            elif pooling == "mean":
                 m = enc["attention_mask"].unsqueeze(-1).to(h.dtype)
                 v = (h * m).sum(1) / m.sum(1).clamp(min=1)
             else:
-                raise ValueError(self.pooling)
+                raise ValueError(pooling)
             v = torch.nn.functional.normalize(v.float(), dim=-1)
             out[idx] = v.cpu().numpy()
         return out

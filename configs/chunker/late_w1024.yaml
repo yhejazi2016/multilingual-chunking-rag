@@ -1,0 +1,5 @@
+# late chunking with a 1,024-token context window instead of the full article (ablation:
+# in the smoke run, full-article late-chunk vectors of one article were almost identical, cos ~0.99)
+preset: late
+overlap: 25
+late_max_length: 1024

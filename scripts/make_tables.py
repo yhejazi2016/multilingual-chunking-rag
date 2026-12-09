@@ -34,7 +34,7 @@ def main(run_dir: Path, level: str, metric: str, ref_lang: str) -> str:
         out.append(f"| {s} | " + " | ".join(cells) + " |")
     out.append("\nqueries per dataset: " + ", ".join(f"{d}={get[(d, systems[0])]['n_queries']}" for d in datas))
 
-    dense = [s for s in systems if s.startswith("dense:")]
+    dense = [s for s in systems if s.startswith("dense:") and "+" not in s]  # "+..." = ablation variants
     ref = next((d for d in datas if d.endswith(f"_{ref_lang}")), None)
     if ref and len(dense) >= 3:
         out.append(f"\n## Does the strategy ranking transfer? Kendall's tau-b vs {ref} ({metric}, dense strategies)\n")

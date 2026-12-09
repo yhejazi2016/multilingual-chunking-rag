@@ -3,7 +3,7 @@ name: pilot_main
 seed: 13
 data: [miracl_ar, miracl_fi, miracl_en]
 model: bge_m3
-chunkers: [token, token_title, sentence, late]
+chunkers: [token, token_title, sentence, late, late_w1024]
 chunk_size: 256
 size_mode: raw            # raw | normalised (needs phi, see scripts/compute_phi.py)
 bm25_on: [token]

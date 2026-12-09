@@ -20,6 +20,7 @@ We measure this with Kendall's τ between the per-language strategy rankings (nD
 | `token_title` | same as `token` | article title + chunk |
 | `sentence` | consecutive sentences packed up to *B* tokens | the chunk alone |
 | `late` | same as `token` | the whole article is encoded once (up to 8,192 tokens per window); token states inside each chunk are mean-pooled ([late chunking](https://arxiv.org/abs/2409.04701)) |
+| `late_w1024` | same as `token` | late chunking with a 1,024-token context window (ablation, see below) |
 | `bm25` baseline | same as `token` | lexical BM25 (no embeddings) |
 
 `token`, `token_title` and `late` share identical boundaries, so their differences isolate the effect of *context* on the embedding. *B* is counted in tokens of the embedding model's tokenizer (BGE-M3 / XLM-R). An optional *language-normalised* budget `B_L = φ_L · B_en`, with φ estimated on parallel MLQA text (`scripts/compute_phi.py`), controls for the fact that the same content costs different numbers of tokens in different languages.
@@ -67,15 +68,22 @@ src/mlchunk/
   retrieve/       exact dense search (FAISS / NumPy), BM25
   evaluate/       label projection, nDCG / Recall (checked against ranx), paired tests, Kendall's tau
   pipeline.py     prepare -> chunk -> project -> embed -> retrieve -> evaluate
-scripts/          run_pipeline.py, make_tables.py, compute_phi.py
+scripts/          run_pipeline.py, make_tables.py, compute_phi.py, chunk_similarity.py
 tests/            span correctness, projection, normalisation, metrics, late chunking
 notebooks/        Colab notebook (runs the scripts; it is not where results come from)
 ```
+
+## Smoke test (pipeline check, not a result)
+
+`results/smoke/` holds the output of `configs/experiment/smoke.yaml`, run on CPU (4 cores, ~75 min): 10 MIRACL dev queries per language, corpora of 1.5K-1.6K passages made almost entirely of judged articles, English from shard 0 only. Label projection succeeded for 100% of relevant passages for every strategy, and every stage ran end to end. See [`tables_article.md`](results/smoke/tables_article.md) and [`tables_chunk.md`](results/smoke/tables_chunk.md). With 10 queries no difference is statistically significant, and the numbers must not be read as evidence about the research question.
+
+One observation worth following up on the GPU run: with BGE-M3, full-article late chunking produced chunk vectors that are almost identical within an article (mean pairwise cosine 0.99, versus 0.62 for independently embedded chunks, in all three languages; `scripts/chunk_similarity.py`). Late chunking therefore finds the right *article* but cannot rank chunks inside it (chunk-level nDCG@10 drops sharply). This is consistent with BGE-M3 being trained with CLS pooling rather than for mean-pooled token spans; using mean-pooled queries (`late+meanq`) did not help. The `late_w1024` ablation (shorter context window) is included in the Colab and main configs to test this. It also motivates the proposal's later phase of *training* encoders for contextual chunk embeddings.
 
 ## Status and honest caveats
 
 * **No research results are reported in this README yet.** The smoke configuration exists to check that the pipeline works end to end; with 10 queries per language and a corpus made only of judged articles its numbers say nothing about the research question.
 * Quick English runs read only some corpus shards (`shards: [0]`), keeping only queries whose relevant articles are in those shards. Shards are ordered by Wikipedia article id, so this sample is biased toward older articles. The full pilot reads all shards.
+* With restricted shards, judged non-relevant articles that live in other shards are also dropped, so the English quick-run corpus has fewer hard negatives than Arabic or Finnish and is easier. Do not compare absolute scores across languages from such a run.
 * MIRACL labels exist only for passages that were judged; unjudged passages count as non-relevant, as in standard MIRACL evaluation.
 * Not implemented yet (planned in the proposal): semantic chunking, CAMeL Tools / SaT sentence segmenters, other embedding models (mE5, Qwen3-Embedding, Swan), the mixed-effects model `score ~ strategy * language + (1 | query)`, and generation-based evaluation on MLQA.
 
